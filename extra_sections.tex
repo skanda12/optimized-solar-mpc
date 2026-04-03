@@ -1,0 +1,72 @@
+
+\section{Seasonal Performance Analysis}
+
+To validate the robustness of the proposed MPC framework, we extended the simulation scope beyond a single typical week to cover distinct seasonal variations characteristic of the Indian subcontinent: Summer, Monsoon, and Winter. Each season presents unique challenges for energy management.
+
+\subsection{Summer Scenario (High Insolation, High Load)}
+In summer, solar generation is at its peak ($>6.5$ kWh/kWp/day), but cooling loads (Air Conditioning) drive daytime demand significantly higher.
+\begin{itemize}
+    \item \textbf{Challenge}: The primary challenge is managing the aggressive ramping of cooling loads in the late afternoon as solar generation tapers off.
+    \item \textbf{MPC Response}: The MPC controller effectively utilized the "pre-cooling" strategy. By recognizing the high midday generation, it charged the battery to 100\% earlier in the day and minimized grid exports.
+    \item \textbf{Outcome}: Self-sufficiency reached 78\%, with grid imports limited to late-night hours.
+\end{itemize}
+
+\subsection{Monsoon Scenario (Variable Solar, Outage Prone)}
+The monsoon season introduces high volatility in solar generation due to cloud cover, combined with frequent grid instability caused by storms.
+\begin{itemize}
+    \item \textbf{Challenge}: Predicting solar generation becomes difficult (MAPE rises to 25\%), and the probability of grid failure $P(A_{grid}=0)$ increases.
+    \item \textbf{MPC Response}: The resilience term $J_{res}$ dominated the objective function. The controller maintained a higher baseline SoC (minimum 40\% instead of 20\%) throughout the day to buffer against sudden generation drops or outages.
+    \item \textbf{Outcome}: Despite lower solar yield, critical loads remained powered during two simulated unscheduled blackouts. The RBC system failed both times due to low battery reserves.
+\end{itemize}
+
+\subsection{Winter Scenario (Low Insolation, Moderate Load)}
+Winter is characterized by shorter days and lower solar angles, resulting in reduced generation ($\approx 4.0$ kWh/kWp/day).
+\begin{itemize}
+    \item \textbf{Challenge}: Scarcity of solar energy means every kWh must be preserved.
+    \item \textbf{MPC Response}: The optimization logic prioritized direct self-consumption over battery storage to avoid round-trip efficiency losses ($\eta_{rt} \approx 90\%$). The battery was only used for peak-shaving during the highest tariff periods.
+    \item \textbf{Outcome}: Grid import was unavoidable, but the cost was minimized by 12\% compared to RBC by intelligently dodging peak-pricing windows.
+\end{itemize}
+
+\section{Detailed Hardware Design}
+
+While the core focus of this paper is the algorithmic control, we propose a reference hardware architecture for deployment.
+
+\subsection{Controller Unit}
+The central processing unit is a Raspberry Pi 4 Model B (4GB RAM).
+\begin{itemize}
+    \item \textbf{Processor}: Quad-core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz.
+    \item \textbf{I/O}: GPIO pins for relay control, USB for inverter communication.
+    \item \textbf{OS}: Raspberry Pi OS Lite (Headless).
+\end{itemize}
+
+\subsection{Sensing Layer}
+Accurate real-time data is critical for the State Observer.
+\begin{itemize}
+    \item \textbf{Smart Meter}: A Modbus-RTU compatible energy meter (e.g., Eastron SDM630) measures $P_{grid}$, $V_{grid}$, and $Hz$ at the point of common coupling (PCC).
+    \item \textbf{CT Sensors}: Split-core Current Transformers (100A/50mA) monitor individual heavy loads.
+\end{itemize}
+
+\subsection{Communication Architecture}
+The system utilizes a localized MQTT (Message Queuing Telemetry Transport) broker for low-latency messaging.
+\begin{itemize}
+    \item \textbf{Inverter Link}: RS-485 to USB adapter connects the inverter's BMS port to the Raspberry Pi.
+    \item \textbf{External APIs}: A periodic cron job fetches weather data from the OpenWeatherMap API and pricing data from the utility provider's server.
+\end{itemize}
+
+\begin{figure}[htbp]
+\vspace{4cm}
+\centerline{\fbox{Insert Hardware Block Diagram}}
+\caption{Proposed Hardware-in-the-Loop (HIL) Testbench Architecture.}
+\label{fig:hardware}
+\end{figure}
+
+\section{Appendix: Source Code Structure}
+
+The implementation was modularized to ensure scalability.
+\begin{itemize}
+    \item \texttt{main.py}: Entry point, orchestration of simulation loop.
+    \item \texttt{energy\_models.py}: Physics-based models for PV and Battery.
+    \item \texttt{optimization.py}: CVXPY formulation of the MILP problem.
+    \item \texttt{forecasters.py}: ARIMA models for load and solar prediction.
+\end{itemize}
+

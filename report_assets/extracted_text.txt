@@ -1,0 +1,261 @@
+RV COLLEGE OF ENGINEERING Bengaluru-560 059
+REPORT ON 
+EXPERIENTIAL LEARNING 
+ACY 2025-26
+CLUSTER
+Enter the cluster of the Team 
+Title of the Project
+Optimized Solar Energy Management Through Predictive Control
+Students Group
+SL. No.
+USN
+Name
+Prog.
+1.
+1RV24CS270
+Shriram M Dasappanavar
+CS
+2.
+1RV24CS275
+Skanda S
+CS
+3.
+1RV24CS303
+Tiya Gupta
+CS
+4.
+1RV24CS304
+Trisha Rohit Pobbathi
+CS
+Project Evaluators
+SL. No.
+Name of the Evaluators (Enter the Names in Capitals)
+Dr. Praveen Kumar K
+Name of the Faculty Mentor
+Name of the Cluster Head 
+Introduction
+The rapid adoption of residential solar power systems has created new opportunities for households to generate clean and renewable energy. However, effectively utilizing this energy remains a major challenge due to fluctuating solar generation, variable household demand, and limited battery capacity. Without intelligent control, a significant portion of harvested solar energy is either underutilized or wasted, reducing the overall efficiency and economic benefits of solar installations.
+This project presents the development of a Smart Solar Battery Management System designed to determine optimal charging and discharging schedules for home batteries. The system evaluates two control strategies: a conventional rule-based approach and an advanced AI-based Model Predictive Control (MPC) method. By using simulation, the project analyzes how each strategy responds to changing solar availability, energy demand, and system constraints, highlighting the advantages of predictive and adaptive control in energy management.
+The importance of this work lies in addressing the inefficiencies currently seen in residential solar systems, where over 70% of potential solar energy is often wasted due to poor battery utilization and unpredictable weather conditions. An intelligent battery management system can reduce electricity costs, extend battery lifespan by preventing improper charging cycles, and contribute to environmental sustainability by maximizing the use of renewable energy and minimizing dependence on grid power and fossil fuels.
+Problem Definition
+Problem Statement:
+Home solar systems often fail to use the battery efficiently because charging and discharging decisions are not optimized, leading to wasted solar energy and higher grid usage.
+Background Information (Literature Review): Solar power varies based on weather and time of day, and household demand also changes throughout the day, making manual or rule-based battery control unreliable and inefficient.
+Significance of Addressing the Problem: Households will continue to waste renewable energy, pay higher electricity bills, and reduce battery lifespan—slowing progress toward energy sustainability and environmental goals.
+PAPER NAME
+YEAR
+AUTHOR NAME
+SUMMARY
+LINK
+Comprehensive approach to photovoltaic power forecasting using
+numerical weather prediction data and physics-based models and
+data-driven techniques
+2025
+Sara Pereira, Paulo Canhoto, Takashi Oozeki, Rui Salgado.
+The paper presents an integrated forecasting algorithm combining numerical weather prediction, physics-based models, and neural networks to provide accurate 72-hour photovoltaic power forecasts across varying conditions, improving solar generation prediction without needing on-site data.
+https://www.sciencedirect.com/science/article/pii/S0960148125011577
+Cycle-efficient modeling for degradation staging and early life prediction of
+lithium batteries
+2025
+Can Wang, Renjie Wang, Jianming Li, Zhuangzhug Li, Quanqing Yu
+The paper demonstrates that lithium battery degradation stages and remaining useful life can be accurately predicted using only a few early charge–discharge cycles, enabling fast and efficient battery health assessment.
+https://www.sciencedirect.com/science/article/pii/S277315372500088X
+Forecasting energy demand and generation using time series models: A
+comparative analysis of classical, grey, fuzzy, and intelligent approaches
+2025
+Anas Thamer Mustafa, Omar Sharaf Al-Deen Al-Yozbaky
+The paper reviews and quantitatively compares multiple time-series forecasting techniques (classical, grey, fuzzy, and intelligent models) for predicting energy demand and generation, highlighting which models perform best under different data conditions and forecasting horizons.
+https://www.sciencedirect.com/science/article/pii/S2773186325001380
+Reviews of Photovoltaic and Energy Storage Systems in Buildings for Sustainable Power Generation and Utilization
+2025
+Tu, X., Wu, Y., Huang, Z., & Lu, W
+A comprehensive 2025 state-of-the-art review on PV + battery systems in buildings. Covers optimization strategies, system configurations, storage integration. degradation mechanisms, and future research challenges. Ideal for your literature review to show where your project fits into current research trends.
+https://doi.org/10.48550/arXiv.1801.04264
+Objectives
+Primary Objectives: To design a simulation-based smart solar battery management system that uses AI (MPC) to optimize charging and discharging for maximum efficiency, reduced grid usage, and improved battery life.
+To simulate realistic solar generation, household load, and battery behavior using a Python-based environment.
+To develop and compare rule-based and MPC-based control strategies for battery charging and discharging.
+To evaluate which method improves solar utilization, reduces grid dependence, and enhances battery lifespan.
+Secondary Objectives: To analyze and visualize results using SOC graphs, energy flows, and cost metrics to determine which method performs better.
+Methodology
+4.1 Approach: This project follows Mixed-methods (quantitative simulation + qualitative
+comparison of strategies)
+Quantitative: Solar generation, household load, and battery behavior are
+modeled numerically.
+Qualitative: Comparative interpretation of rule-based vs MPC decision
+quality.
+      4.2 Procedure:
+Define Objectives
+Optimize solar energy usage and battery operation
+Compare Rule-Based Control vs Model Predictive Control (MPC)
+Evaluate cost, grid dependence, outage and battery health
+Set Up Environment
+Install Python (≥3.8) and required libraries
+Configure Streamlit, default parameters, and pricing models
+Data Collection
+Upload real CSV data (OPSD) or generate synthetic data
+Validate required columns (timestamp, solar_kwh, load_kwh)
+Data Preprocessing
+Detect and convert cumulative meter readings to hourly values
+Align solar and load data on a common time axis
+Remove invalid or zero-only initial rows
+Synthetic Data Generation (if needed)
+Generate solar profiles (clear/cloudy/mixed days)
+Generate residential load profiles with morning/evening peaks
+Battery Modeling
+Define capacity, power limits, efficiency, outage and SOC bounds
+Initialize SOC and implement SOC update equations
+Rule-Based Control Execution
+Charge battery during solar surplus
+Discharge battery during load deficit
+Export/import remaining energy to/from grid
+Record SOC and energy flows
+Rule-Based Performance Analysis
+Calculate solar utilization and grid usage
+Track SOC variations and battery cycles
+Compute total energy cost
+MPC Problem Formulation
+Define prediction horizon (12–48 hours)
+Set decision variables and constraints
+Formulate cost-minimization objective
+MPC Simulation
+Solve optimization at each timestep
+Apply first control action and roll horizon
+Log optimized SOC, power flows, and costs
+Metric Calculation
+Energy metrics: solar utilization, self-sufficiency
+Cost metrics: import cost, export revenue, net cost
+Battery metrics: cycles, average SOC, outage, efficiency
+Comparative Evaluation
+Compare Rule-Based vs MPC results
+Analyze cost savings and grid dependence
+Evaluate battery wear differences
+Visualization
+Plot SOC, power flows, and cumulative costs
+Display results via Streamlit dashboard tabs
+Testing & Validation
+Run unit tests for simulation and metrics
+Verify energy balance consistency
+Documentation & Reporting
+Export comparison results (JSON/CSV)
+Maintain code and results using Git/GitHub
+5. Project Execution
+Requirement Analysis
+Identified the need for efficient residential solar energy utilization
+Defined objectives: cost reduction, optimal battery usage, and strategy comparison
+System Design
+Designed a modular solar–battery–grid architecture
+Selected two control strategies: Rule-Based Control and MPC
+Tool Selection
+Chose Python for simulation and analysis
+Selected NumPy, Pandas for data handling
+Used CVXPY for MPC optimization and Streamlit for visualization
+Data Preparation
+Collected OPSD household data for real-world testing
+Generated synthetic solar and load datasets for controlled experiments
+Preprocessed data (cumulative-to-hourly conversion, validation)
+Battery Modeling
+Implemented battery dynamics with SOC limits, efficiency, and power constraints
+Validated energy balance and SOC updates
+Implementation of Rule-Based Control
+Developed threshold-based charging and discharging logic
+Simulated energy flows and recorded SOC and grid interaction
+Implementation of MPC
+Formulated MPC optimization problem with forecasts and constraints
+Implemented rolling horizon control using CVXPY solvers
+Simulation Execution
+Ran simulations for both strategies over identical datasets
+Considered different weather scenarios and pricing schemes
+Performance Evaluation
+Calculated energy, cost, and battery health metrics
+Compared grid dependence, solar utilization, and cost savings
+Visualization & Dashboard Development
+Built an interactive Streamlit dashboard
+Visualized SOC, power flows, and cost trends
+Testing & Validation
+Conducted unit testing to verify simulation accuracy
+Ensured energy conservation and consistent results
+Result Analysis & Conclusion
+Analyzed trade-offs between simplicity and optimality
+Demonstrated MPC’s effectiveness in reducing energy costs
+Documented findings and finalized the project report
+6. Tools and Techniques Used
+        6.1 Tools
+Programming & Simulation
+Python — Core platform for all simulations
+NumPy & Pandas — Data generation and processing
+Matplotlib / Plotly — Visualization of SOC, power flow, and results
+AI & Optimization
+cvxpy / SciPy — Implementing MPC optimization
+Custom Python logic — Rule-based scheduling and simulation models
+Collaboration & Version Control
+Git / GitHub  — Tracking code versions and teamwork
+Shared folders — For organizing datasets, graphs, and results
+6.2 Techniques
+Rule Based Control Technique: The rule-based control method uses predefined logical rules to manage battery charging and discharging based on the current solar generation, household load, and battery state of charge (SOC). It only considers the present conditions and ignores future solar availability, load changes, and electricity prices. As a result, the battery may be underutilized or charged at suboptimal times, leading to higher grid costs and lower overall system efficiency.
+Model Predictive Control: The Model Predictive Control (MPC) method is an advanced control technique that optimizes battery operation by predicting future system behavior over a fixed time horizon (e.g., 24 hours). At each time step, MPC uses forecasts of solar generation, household load, and grid electricity prices to formulate an optimization problem. The objective is to minimize total energy cost while respecting system constraints such as battery capacity, power limits, SOC bounds, and efficiency losses.
+7. Partial Results
+7.1 Initial Findings: 
+Battery operation was optimized mainly for cost and solar utilization
+System assumed continuous grid availability
+MPC aggressively cycled the battery to minimize energy cost
+Results showed:
+Significant cost reduction (~20%) using MPC
+Higher battery cycling, increasing long-term degradation risk
+No mechanism to reserve energy for emergencies
+During peak demand or low solar periods:
+Battery could be deeply discharged
+Reduced availability during unexpected grid loss
+Battery health considerations were secondary to cost optimization
+The system was economically optimal but not resilient to power outages and did not explicitly protect battery lifespan.
+7.2 Iterative Improvements: 
+Power Outage Simulation:
+Supports scheduled and random outages
+Battery pre-charged before outages
+Emergency SOC reserve (e.g., 30%) maintained
+Ensured uninterrupted power to loads during outages
+Battery Health Mode:
+Limits SOC operating range (e.g., 20–80%)
+Reduces deep discharge and overcharging
+Battery cycles reduced, improving lifespan
+Slight trade-off in cost savings for better durability
+8. Results and Discussion
+    8.1 Simulation Setup
+     Two control strategies were evaluated:
+      Rule-Based Control (Baseline) 
+      Model Predictive Control (MPC)
+      Performance was analyzed using metrics such as:
+Grid energy consumption
+Solar energy utilization
+Battery cycling and SOC stability
+Net electricity cost
+    8.2 Energy Utilization Performance
+ The rule-based method frequently failed to store excess midday solar        energy due to limited foresight, causing energy export or wastage. 
+ The MPC controller, by predicting future load and solar availability, proactively charged the battery during peak generation periods and      conserved energy for evening demand, resulting in ~18% higher solar utilization.
+    8.3 SOC and Power Flow Trends
+SOC Graphs showed erratic fluctuations under rule-based control, especially during cloudy days.
+MPC produced smooth SOC curves, anticipating future deficits and maintaining reserve charge.
+Power flow diagrams revealed that MPC minimized grid imports during peak tariff hours and maximized self-consumption of solar energy.
+    8.4 Overall System Performance Summary
+      8.5 Discussion
+     The results clearly demonstrate that Model Predictive Control (MPC) outperforms traditional rule-based battery scheduling across all performance dimensions.The rule-based approach, while simple and easy to implement, operates reactively and lacks foresight. As a result, it:
+Charges late or discharges prematurely
+Misses opportunities to store excess solar energy
+Causes excessive battery cycling
+In contrast, MPC:
+Anticipates future solar availability and demand
+Optimizes battery behavior across a rolling time horizon
+Balances energy cost reduction with battery health preservation
+The ability of MPC to jointly optimize cost, energy efficiency, and battery longevity highlights the importance of predictive intelligence in next-generation residential energy systems.
+9. Conclusion
+In this project we have developed a simulation-based Smart Solar Battery Management System that compares conventional rule-based control with an AI-driven Model Predictive Control (MPC) strategy.
+The results demonstrated that MPC:
+Increased solar energy utilization 
+Reduced grid electricity consumption
+Lowered energy costs 
+Improved battery lifespan by reducing deep cycling
+Unlike rule-based methods that react only to current conditions, MPC proactively planned charging and discharging decisions using future forecasts, resulting in superior operational efficiency and long-term sustainability.
+This work confirms that AI-driven energy planning significantly enhances residential solar systems, even in purely simulation-based environments. The system can be extended in future work by incorporating real-time weather APIs, dynamic electricity pricing, and hardware-in-the-loop testing for deployment readiness.
+10. Visuals/Prototype:
+12. Outcomes
+The project delivers a smart, deployable solar energy management system that intelligently controls battery charging and discharging using predictive optimization. By comparing rule-based control with Model Predictive Control (MPC), the system proves that forecast-driven control reduces energy costs, improves system reliability during outages, and extends battery lifespan, enabling efficient, resilient, and sustainable residential energy usage.
